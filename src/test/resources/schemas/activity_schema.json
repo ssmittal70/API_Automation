@@ -1,0 +1,58 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Unified Activity API Schema",
+  "oneOf": [
+    {
+      "type": "object",
+      "properties": {
+        "page": {
+          "type": "integer"
+        },
+        "last_page": {
+          "type": "boolean"
+        },
+        "activities": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "activity_id": { "type": "integer" },
+              "owner_type": { "type": "string" },
+              "owner_id": { "type": "string" },
+              "owner_value": { "type": "string" },
+              "action": { "type": "string" },
+              "trackable_id": {
+                "type": ["string", "integer"]
+              },
+              "trackable_type": { "type": "string" },
+              "trackable_value": { "type": "string" },
+              "message": { "type": "string" }
+            },
+            "required": [
+              "activity_id",
+              "owner_type",
+              "owner_id",
+              "owner_value",
+              "action",
+              "trackable_id",
+              "trackable_type",
+              "trackable_value",
+              "message"
+            ]
+          }
+        }
+      },
+      "required": ["page", "last_page", "activities"]
+    },
+    {
+      "type": "object",
+      "properties": {
+        "status": {
+          "type": "string",
+          "enum": ["ok"]
+        }
+      },
+      "required": ["status"]
+    }
+  ]
+}
