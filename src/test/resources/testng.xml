@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE suite SYSTEM "testng-1.0.dtd">
+
+<suite name="FavQs API Suite">
+    <listeners>
+        <listener class-name="listener.ExtentListener" />
+    </listeners>
+
+    <test name="API Tests">
+        <classes>
+            <class name="favqsAPItests.UserTests"/>
+            <class name="favqsAPItests.QuoteTests"/>
+            <class name="favqsAPItests.ActivityTests"/>
+        </classes>
+    </test>
+</suite>
+

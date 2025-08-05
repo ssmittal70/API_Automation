@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Configuration status="WARN">
+  
+  <Appenders>
+    <File name="RequestFileAppender" fileName="logs/api-requests.log" append="true">
+      <PatternLayout pattern="%d{HH:mm:ss} [%t] %-5level %logger{36} - %msg%n"/>
+    </File>
+
+    <File name="ResponseFileAppender" fileName="logs/api-responses.log" append="true">
+      <PatternLayout pattern="%d{HH:mm:ss} [%t] %-5level %logger{36} - %msg%n"/>
+    </File>
+
+    <Console name="ConsoleAppender" target="SYSTEM_OUT">
+      <PatternLayout pattern="%d{HH:mm:ss} [%t] %-5level %logger{36} - %msg%n"/>
+    </Console>
+  </Appenders>
+
+  <Loggers>
+    <Logger name="RequestLogger" level="info" additivity="false">
+      <AppenderRef ref="RequestFileAppender"/>
+    </Logger>
+
+    <Logger name="ResponseLogger" level="info" additivity="false">
+      <AppenderRef ref="ResponseFileAppender"/>
+    </Logger>
+
+    <!-- Root logger to print other logs to console -->
+    <Root level="info">
+      <AppenderRef ref="ConsoleAppender"/>
+    </Root>
+  </Loggers>
+  
+</Configuration>

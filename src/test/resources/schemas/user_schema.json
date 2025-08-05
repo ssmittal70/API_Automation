@@ -1,0 +1,39 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "User Schema - Success or Error",
+  "oneOf": [
+    {
+      "type": "object",
+      "properties": {
+        "User-Token": { "type": "string" },
+        "login": { "type": "string" },
+        "pic_url": { "type": "string" },
+        "public_favorites_count": { "type": "integer" },
+        "following": { "type": "integer" },
+        "followers": { "type": "integer" },
+        "pro": { "type": ["string", "null"] },
+        "account_details": {
+          "type": "object",
+          "properties": {
+            "email": { "type": "string" },
+            "private_favorites_count": { "type": "integer" }
+          },
+          "required": ["email", "private_favorites_count"],
+          "additionalProperties": true
+        },
+        "message": { "type": "string" }
+      },
+      "required": ["login"],
+      "additionalProperties": true
+    },
+    {
+      "type": "object",
+      "properties": {
+        "error_code": { "type": "integer" },
+        "message": { "type": "string" }
+      },
+      "required": ["error_code", "message"],
+      "additionalProperties": true
+    }
+  ]
+}

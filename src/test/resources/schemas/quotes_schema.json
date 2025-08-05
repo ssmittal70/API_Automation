@@ -1,0 +1,63 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Quote Schema (Normal, Dialogue, or Error)",
+  "oneOf": [
+    {
+      "type": "object",
+      "properties": {
+        "id": { "type": "integer" },
+        "dialogue": { "type": "boolean" },
+        "private": { "type": "boolean" },
+        "tags": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "url": { "type": "string", "format": "uri" },
+        "favorites_count": { "type": "integer" },
+        "upvotes_count": { "type": "integer" },
+        "downvotes_count": { "type": "integer" },
+        "source": { "type": "string" },
+        "context": { "type": "string" },
+        "author": { "type": "string" },
+        "author_permalink": { "type": "string" },
+        "body": { "type": "string" },
+        "lines": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "position": { "type": "integer" },
+              "body": { "type": "string" },
+              "author": { "type": "string" },
+              "author_permalink": { "type": "string" }
+            },
+            "required": ["position", "body", "author", "author_permalink"]
+          }
+        },
+        "user_details": {
+          "type": "object",
+          "properties": {
+            "favorite": { "type": "boolean" },
+            "upvote": { "type": "boolean" },
+            "downvote": { "type": "boolean" },
+            "hidden": { "type": "boolean" }
+          },
+          "required": ["favorite"]
+        }
+      },
+      "required": [
+        "id", "dialogue", "private", "tags", "url",
+        "favorites_count", "upvotes_count", "downvotes_count",
+        "user_details"
+      ]
+    },
+    {
+      "type": "object",
+      "properties": {
+        "status": { "type": "integer" },
+        "error": { "type": "string" }
+      },
+      "required": ["status", "error"]
+    }
+  ]
+}
